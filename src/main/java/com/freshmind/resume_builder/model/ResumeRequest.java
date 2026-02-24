@@ -1,6 +1,7 @@
 package com.freshmind.resume_builder.model;
 
 import java.util.List;
+import java.util.Map;
 
 public class ResumeRequest {
 
@@ -12,6 +13,10 @@ public class ResumeRequest {
 
     private List<Experience> experiences;
     private List<Project> projects;
+
+    private String experienceLevel;
+    private String templateType;
+    private Map<String, Object> data;
 
     public String getFullName() {
         return fullName;
@@ -67,5 +72,29 @@ public class ResumeRequest {
 
     public void setProjects(List<Project> projects) {
         this.projects = projects;
+    }
+
+    public String getExperienceLevel() {
+        return experienceLevel;
+    }
+
+    public void setExperienceLevel(String experienceLevel) {
+        this.experienceLevel = experienceLevel;
+    }
+
+    public String getTemplateType() {
+        return templateType;
+    }
+
+    public void setTemplateType(String templateType) {
+        this.templateType = templateType;
+    }
+
+    public Map<String, Object> getData() {
+        return data;
+    }
+
+    public void setData(Map<String, Object> data) {
+        this.data = data;
     }
 }

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>FreshMind Resume Builder</title>
+    <title>Resume Builder Pro</title>
     <link rel="stylesheet" href="/styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 </head>
 <body>
 
@@ -14,400 +13,396 @@
 
 <div class="container">
 
+    <!-- ================= LEFT FORM ================= -->
     <div class="form-section">
+
         <h2>Build Your Resume</h2>
 
-        <!-- Template Selector -->
-        <label>Select Template</label>
-        <select id="templateSelect" onchange="changeTemplate()">
-            <option value="modern">Modern</option>
-            <option value="classic">Classic</option>
-            <option value="executive">Executive</option>
-        </select>
+        <!-- Experience + Template Selection -->
+        <div class="selection-bar">
+
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="experienceLevel">
+                    <option value="fresher">Fresher</option>
+                    <option value="mid">1-5 Years</option>
+                    <option value="lead">Lead</option>
+                    <option value="manager">Manager</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Template Type</label>
+                <select id="templateType">
+                    <option value="ats">ATS</option>
+                    <option value="classic">Classic</option>
+                    <option value="modern">Modern</option>
+                    <option value="premium">Premium</option>
+                </select>
+            </div>
+
+        </div>
 
         <form id="resumeForm">
 
-            <input type="hidden" name="template" id="selectedTemplate" value="modern">
-
             <!-- Basic Info -->
             <label>Full Name</label>
-            <input type="text" name="fullName" oninput="updatePreview()">
+            <input type="text" id="fullName" placeholder="Your Name" oninput="updatePreview()">
 
             <label>Email</label>
-            <input type="email" name="email" oninput="updatePreview()">
+            <input type="email" id="email" placeholder="email@example.com" oninput="updatePreview()">
 
             <label>Phone</label>
-            <input type="text" name="phone" oninput="updatePreview()">
+            <input type="text" id="phone" placeholder="9876543210" oninput="updatePreview()">
 
-            <div class="form-group">
-                <label>Professional Summary</label>
-                <textarea id="summary"
-                          class="auto-resize"
-                          name="summary"
-                          placeholder="Write a short professional summary..."
-                          oninput="autoResize(this); updatePreview();"></textarea>
-            </div>
+            <!-- ================= FRESHER ================= -->
+            <div id="fresherSection" class="experience-section">
 
-            <!-- EXPERIENCE -->
-            <div class="section-block">
+                <h3>Location</h3>
+                <input type="text" id="fresherLocation" placeholder="Chennai, Tamil Nadu" oninput="updatePreview()">
 
-                <div class="section-header">
-                    <h2>Experience</h2>
-                    <button type="button"
-                            class="btn-add"
-                            onclick="addExperience()">
-                        + Add Experience
-                    </button>
+                <h3>Career Objective</h3>
+                <textarea id="fresherObjective" oninput="updatePreview()"></textarea>
+
+                <h3>Technical Skills</h3>
+                <input type="text" id="fresherSkills" placeholder="Java, Spring Boot, MySQL" oninput="updatePreview()">
+
+                <!-- ================= Academic Projects ================= -->
+                <div class="section-block">
+                    <div class="section-header">
+                        <h3>Academic Projects</h3>
+                        <button type="button" class="btn-primary"
+                                onclick="addFresherProject()">+ Add Project</button>
+                    </div>
+                    <div id="fresherProjectContainer"></div>
                 </div>
 
-                <div id="experienceContainer"></div>
-
-            </div>
-
-
-            <!-- PROJECT -->
-            <div class="section-block">
-
-                <div class="section-header">
-                    <h2>Projects</h2>
-                    <button type="button"
-                            class="btn-add"
-                            onclick="addProject()">
-                        + Add Project
-                    </button>
+                <!-- ================= Internships ================= -->
+                <div class="section-block">
+                    <div class="section-header">
+                        <h3>Internships</h3>
+                        <button type="button" class="btn-primary"
+                                onclick="addInternship()">+ Add Internship</button>
+                    </div>
+                    <div id="internshipContainer"></div>
                 </div>
 
-                <div id="projectContainer"></div>
+                <!-- ================= Certifications ================= -->
+                <div class="section-block">
+                    <div class="section-header">
+                        <h3>Certifications</h3>
+                        <button type="button" class="btn-primary"
+                                onclick="addCertification()">+ Add Certification</button>
+                    </div>
+                    <div id="certificationContainer"></div>
+                </div>
 
             </div>
 
-            <div class="action-right">
-                <button type="button" class="btn-primary" onclick="downloadResume()">
+            <!-- ================= MID ================= -->
+            <div id="midSection" class="experience-section" style="display:none">
+
+                <h3>Professional Summary</h3>
+                <textarea id="midSummary" oninput="updatePreview()"></textarea>
+
+                <h3>Technical Skills</h3>
+                <input type="text" id="midSkills" oninput="updatePreview()">
+
+                <h3>Work Experience</h3>
+                <textarea id="midExperience" oninput="updatePreview()"></textarea>
+
+                <h3>Key Projects</h3>
+                <textarea id="midProjects" oninput="updatePreview()"></textarea>
+
+            </div>
+
+            <!-- ================= LEAD ================= -->
+            <div id="leadSection" class="experience-section" style="display:none">
+
+                <h3>Professional Summary</h3>
+                <textarea id="leadSummary" oninput="updatePreview()"></textarea>
+
+                <h3>Core Technologies</h3>
+                <input type="text" id="leadTech" oninput="updatePreview()">
+
+                <h3>Team Size Managed</h3>
+                <input type="text" id="leadTeam" oninput="updatePreview()">
+
+                <h3>Architecture Experience</h3>
+                <textarea id="leadArchitecture" oninput="updatePreview()"></textarea>
+
+                <h3>Leadership Achievements</h3>
+                <textarea id="leadAchievements" oninput="updatePreview()"></textarea>
+
+            </div>
+
+            <!-- ================= MANAGER ================= -->
+            <div id="managerSection" class="experience-section" style="display:none">
+
+                <h3>Executive Summary</h3>
+                <textarea id="managerSummary" oninput="updatePreview()"></textarea>
+
+                <h3>Team Management</h3>
+                <textarea id="managerTeam" oninput="updatePreview()"></textarea>
+
+                <h3>Budget Ownership</h3>
+                <input type="text" id="managerBudget" oninput="updatePreview()">
+
+                <h3>KPI & Business Impact</h3>
+                <textarea id="managerKPI" oninput="updatePreview()"></textarea>
+
+            </div>
+            <br>
+            <div class="download-wrapper">
+                <button type="button" class="btn-primary"
+                        onclick="downloadResume()">
                     Download Resume
                 </button>
             </div>
 
         </form>
+
     </div>
 
-    <!-- PREVIEW -->
-    <div class="preview-section modern" id="previewContent">
+    <!-- ================= RIGHT PREVIEW ================= -->
+    <div class="preview-section" id="previewContent">
         <h1 id="previewName">Your Name</h1>
         <div id="previewContact">email@example.com | 9876543210</div>
-
-        <div id="previewSummarySection" class="preview-section" style="display:none;">
-            <h3>Professional Summary</h3>
-            <p id="previewSummary"></p>
-        </div>
-
-        <h2>Experience</h2>
-        <div id="previewExperience"></div>
-
-        <h2>Projects</h2>
-        <div id="previewProject"></div>
+        <div id="previewDynamicContent"></div>
     </div>
 
 </div>
 
 <script>
 
-    let expCount = 0;
-    let projCount = 0;
+    document.getElementById("experienceLevel").addEventListener("change", function() {
+        const level = this.value;
 
-    /* ================= TEMPLATE SWITCH ================= */
+        document.querySelectorAll(".experience-section")
+            .forEach(section => section.style.display = "none");
 
-    function changeTemplate() {
-        const template = document.getElementById("templateSelect").value;
-        const preview = document.getElementById("previewContent");
+        document.getElementById(level + "Section").style.display = "block";
+        updatePreview();
+    });
 
-        preview.classList.remove("modern", "classic", "executive");
-        preview.classList.add(template);
+    function updatePreview() {
 
-        document.getElementById("selectedTemplate").value = template;
+        document.getElementById("previewName").innerText =
+            document.getElementById("fullName").value || "Your Name";
+
+        document.getElementById("previewContact").innerText =
+            (document.getElementById("email").value || "email@example.com")
+            + " | " +
+            (document.getElementById("phone").value || "9876543210");
+
+        const level = document.getElementById("experienceLevel").value;
+        let content = "";
+
+        if(level === "fresher") {
+
+            content += `<h2>Location</h2><p>${fresherLocation.value}</p>`;
+            content += `<h2>Career Objective</h2><p>${fresherObjective.value}</p>`;
+            content += `<h2>Technical Skills</h2><p>${fresherSkills.value}</p>`;
+
+            /* Academic Projects */
+            content += `<h2>Academic Projects</h2>`;
+            document.querySelectorAll("#fresherProjectContainer .card").forEach(card => {
+                let title = card.querySelector(".project-title").value;
+                let tech = card.querySelector(".project-tech").value;
+                let desc = card.querySelector(".project-desc").value;
+
+                if(title) {
+                    content += `<div class="preview-block">
+                <strong>${title}</strong>
+                <p><em>${tech}</em></p>
+                <p>${desc}</p>
+            </div>`;
+                }
+            });
+
+            /* Internships */
+            content += `<h2>Internships</h2>`;
+            document.querySelectorAll("#internshipContainer .card").forEach(card => {
+                let company = card.querySelector(".intern-company").value;
+                let duration = card.querySelector(".intern-duration").value;
+                let tech = card.querySelector(".intern-tech").value;
+                let resp = card.querySelector(".intern-resp").value;
+
+                if(company) {
+                    content += `<div class="preview-block">
+                <strong>${company}</strong>
+                <p>${duration}</p>
+                <p><em>${tech}</em></p>
+                <p>${resp}</p>
+            </div>`;
+                }
+            });
+
+            /* Certifications */
+            content += `<h2>Certifications</h2>`;
+            document.querySelectorAll("#certificationContainer .card").forEach(card => {
+                let name = card.querySelector(".cert-name").value;
+                let org = card.querySelector(".cert-org").value;
+                let year = card.querySelector(".cert-year").value;
+
+                if(name) {
+                    content += `<p><strong>${name}</strong> - ${org} (${year})</p>`;
+                }
+            });
+        }
+
+        if(level === "mid") {
+            content += `<h2>Summary</h2><p>${midSummary.value}</p>`;
+            content += `<h2>Skills</h2><p>${midSkills.value}</p>`;
+            content += `<h2>Experience</h2><p>${midExperience.value}</p>`;
+            content += `<h2>Projects</h2><p>${midProjects.value}</p>`;
+        }
+
+        if(level === "lead") {
+            content += `<h2>Summary</h2><p>${leadSummary.value}</p>`;
+            content += `<h2>Core Technologies</h2><p>${leadTech.value}</p>`;
+            content += `<h2>Team Managed</h2><p>${leadTeam.value}</p>`;
+            content += `<h2>Architecture</h2><p>${leadArchitecture.value}</p>`;
+        }
+
+        if(level === "manager") {
+            content += `<h2>Executive Summary</h2><p>${managerSummary.value}</p>`;
+            content += `<h2>Team Management</h2><p>${managerTeam.value}</p>`;
+            content += `<h2>Budget</h2><p>${managerBudget.value}</p>`;
+            content += `<h2>KPI Impact</h2><p>${managerKPI.value}</p>`;
+        }
+
+        document.getElementById("previewDynamicContent").innerHTML = content;
     }
 
-    /* ================= ADD EXPERIENCE ================= */
+    function downloadResume() {
+        alert("Connect this with backend modular generator.");
+    }
 
-    // function addExperience() {
-    //
-    //     const container = document.getElementById("experienceContainer");
-    //
-    //     const div = document.createElement("div");
-    //     div.className = "card";
-    //
-    //     div.innerHTML = `
-    //     <input type="text" name="experiences[${expCount}].role" placeholder="Role" oninput="updatePreview()">
-    //     <input type="text" name="experiences[${expCount}].company" placeholder="Company" oninput="updatePreview()">
-    //
-    //     <input type="text" class="fromDate date-picker"
-    //         name="experiences[${expCount}].fromDate"
-    //         placeholder="From Date"
-    //         onchange="updatePreview()">
-    //
-    //     <input type="text" class="toDate date-picker"
-    //         name="experiences[${expCount}].toDate"
-    //         placeholder="To Date"
-    //         onchange="updatePreview()">
-    //
-    //     <textarea name="experiences[${expCount}].description"
-    //     class="auto-resize"
-    //         placeholder="Responsibilities (one per line)"
-    //         oninput="autoResize(this); updatePreview();"></textarea>
-    // `;
-    //
-    //     container.appendChild(div);
-    //
-    //     // Reinitialize flatpickr for new fields
-    //     flatpickr(div.querySelectorAll(".date-picker"), {
-    //         dateFormat: "d-m-Y",
-    //         allowInput: true,
-    //         maxDate: "today"
-    //     });
-    //
-    //     expCount++;
-    //     setTimeout(() => {
-    //         document.querySelectorAll('.auto-resize').forEach(t => autoResize(t));
-    //     }, 50);
-    // }
+</script>
 
-    function addExperience() {
+<script>
 
-        const container = document.getElementById("experienceContainer");
+    let fresherProjectCount = 0;
+    let internshipCount = 0;
+    let certificationCount = 0;
+
+    /* ================= Add Academic Project ================= */
+    function addFresherProject() {
+
+        const container = document.getElementById("fresherProjectContainer");
 
         const div = document.createElement("div");
-        div.className = "card";
+        div.className = "project-card";
 
         div.innerHTML = `
-        <div class="card-header">
-            <span>Experience</span>
-            <button type="button" class="btn-delete"
-                onclick="removeCard(this)">
-                ✕
-            </button>
-        </div>
+        <button type="button" class="delete-btn"
+            onclick="this.parentElement.remove(); updatePreview();">
+            ✕
+        </button>
 
-        <input type="text" placeholder="Role"
+        <input type="text"
+            placeholder="Project Title"
+            class="project-title"
             oninput="updatePreview()">
 
-        <input type="text" placeholder="Company"
+        <input type="text"
+            placeholder="Tech Stack (Java, React...)"
+            class="project-tech"
             oninput="updatePreview()">
 
-        <input type="text" class="fromDate"
-            placeholder="From Date"
-            oninput="updatePreview()">
-
-        <input type="text" class="toDate"
-            placeholder="To Date"
-            oninput="updatePreview()">
-
-        <textarea class="auto-resize"
-            placeholder="Responsibilities (one per line)"
-            oninput="autoResize(this); updatePreview();">
-        </textarea>
+        <textarea
+            placeholder="Project Description"
+            class="project-desc"
+            oninput="updatePreview()"></textarea>
     `;
 
         container.appendChild(div);
-        setTimeout(() => {
-            document.querySelectorAll('.auto-resize').forEach(t => autoResize(t));
-        }, 50);
     }
 
-    /* ================= ADD PROJECT ================= */
+    /* ================= Add Internship ================= */
+    function addInternship() {
 
-    function addProject() {
-
-        const container = document.getElementById("projectContainer");
+        const container = document.getElementById("internshipContainer");
 
         const div = document.createElement("div");
-        div.className = "card";
+        div.className = "internship-card";
 
         div.innerHTML = `
-        <div class="card-header">
-            <span>Project</span>
-            <button type="button" class="btn-delete"
-                onclick="removeCard(this)">
+        <div class="card-top">
+            <button type="button" class="delete-btn"
+                onclick="this.parentElement.parentElement.remove(); updatePreview();">
                 ✕
             </button>
         </div>
 
         <input type="text"
-            placeholder="Project Title"
+            placeholder="Company Name"
+            class="intern-company"
             oninput="updatePreview()">
 
-        <textarea class="auto-resize"
-            placeholder="Project Description (one per line)"
-            oninput="autoResize(this); updatePreview();">
-        </textarea>
+        <input type="text"
+            placeholder="Duration (Jan 2024 - Mar 2024)"
+            class="intern-duration"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Technologies Used"
+            class="intern-tech"
+            oninput="updatePreview()">
+
+        <textarea
+            placeholder="Responsibilities"
+            class="intern-resp"
+            oninput="updatePreview()"></textarea>
     `;
 
         container.appendChild(div);
     }
 
-    /* ================= MONTH CALCULATION ================= */
+    /* ================= Add Certification ================= */
+    function addCertification() {
 
-    function calculateMonths(from, to) {
-        if (!from || !to) return "";
+        const container = document.getElementById("certificationContainer");
 
-        let start = new Date(from);
-        let end = new Date(to);
+        const div = document.createElement("div");
+        div.className = "cert-card";
 
-        let months = (end.getFullYear() - start.getFullYear()) * 12;
-        months -= start.getMonth();
-        months += end.getMonth();
+        div.innerHTML = `
+        <div class="card-top">
+            <button type="button" class="delete-btn"
+                onclick="this.parentElement.parentElement.remove(); updatePreview();">
+                ✕
+            </button>
+        </div>
 
-        return months > 0 ? months + " months" : "";
+        <input type="text"
+            placeholder="Certificate Name"
+            class="cert-name"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Issuing Organization"
+            class="cert-org"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Year"
+            class="cert-year"
+            oninput="updatePreview()">
+    `;
+
+        container.appendChild(div);
     }
 
-    /* ================= PREVIEW ================= */
-
-    function updatePreview() {
-
-        document.getElementById("previewName").innerText =
-            document.querySelector("input[name='fullName']").value || "Your Name";
-
-        document.getElementById("previewContact").innerText =
-            (document.querySelector("input[name='email']").value || "email@example.com")
-            + " | " +
-            (document.querySelector("input[name='phone']").value || "9876543210");
-
-        let expPreview = "";
-
-        document.querySelectorAll("#experienceContainer .card").forEach(card => {
-
-            let role = card.querySelector("input[placeholder='Role']").value;
-            let company = card.querySelector("input[placeholder='Company']").value;
-            let from = card.querySelector(".fromDate").value;
-            let to = card.querySelector(".toDate").value;
-            let desc = card.querySelector("textarea").value;
-
-            const summary = document.getElementById("summary").value;
-
-            const previewSummary = document.getElementById("previewSummary");
-            const previewSummarySection = document.getElementById("previewSummarySection");
-
-            if (summary.trim() !== "") {
-                previewSummary.textContent = summary;
-                previewSummarySection.style.display = "block";
-            } else {
-                previewSummarySection.style.display = "none";
-            }
-
-            let duration = calculateMonths(from, to);
-
-            if (role) {
-                expPreview += `
-                <div class="preview-block">
-                    <strong>${role} - ${company}</strong>
-                    <span class="date">${from} to ${to} (${duration})</span>
-                    <ul>
-                        ${desc.split('\n').map(d => d.trim() ? `<li>${d}</li>` : "").join("")}
-                    </ul>
-                </div>
-            `;
-            }
-        });
-
-        document.getElementById("previewExperience").innerHTML = expPreview;
-
-        let projPreview = "";
-
-        document.querySelectorAll("#projectContainer .card").forEach(card => {
-
-            let title = card.querySelector("input").value;
-            let desc = card.querySelector("textarea").value;
-
-            if (title) {
-                projPreview += `
-                <div class="preview-block">
-                    <strong>${title}</strong>
-                    <ul>
-                        ${desc.split('\n').map(d => d.trim() ? `<li>${d}</li>` : "").join("")}
-                    </ul>
-                </div>
-            `;
-            }
-        });
-
-        document.getElementById("previewProject").innerHTML = projPreview;
-    }
-
-    /* ================= DOWNLOAD (JSON) ================= */
-
-    async function downloadResume() {
-
-        const form = document.getElementById("resumeForm");
-
-        let data = {
-            fullName: form.fullName.value,
-            email: form.email.value,
-            phone: form.phone.value,
-            summary: document.getElementById("summary").value,
-            template: document.getElementById("selectedTemplate").value,
-            experiences: [],
-            projects: []
-        };
-
-        // Collect experiences properly
-        document.querySelectorAll("#experienceContainer .card").forEach(card => {
-            data.experiences.push({
-                role: card.querySelector("input[placeholder='Role']").value,
-                company: card.querySelector("input[placeholder='Company']").value,
-                fromDate: card.querySelector(".fromDate").value,
-                toDate: card.querySelector(".toDate").value,
-                description: card.querySelector("textarea").value
-            });
-        });
-
-        // Collect projects properly
-        document.querySelectorAll("#projectContainer .card").forEach(card => {
-            data.projects.push({
-                title: card.querySelector("input").value,
-                description: card.querySelector("textarea").value
-            });
-        });
-
-        const response = await fetch("/resume/generate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-        });
-
-        const blob = await response.blob();
-        const link = document.createElement("a");
-        link.href = window.URL.createObjectURL(blob);
-        link.download = (data.fullName || "Resume") + ".pdf";
-        link.click();
-    }
-
-    function autoResize(textarea) {
-        textarea.style.height = "auto";
-        textarea.style.height = textarea.scrollHeight + "px";
-    }
-
+    /* Remove card */
     function removeCard(button) {
         const card = button.closest(".card");
         card.remove();
         updatePreview();
     }
 
-    /* Initialize first rows */
-    addProject();
-    addExperience();
-
-
 </script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-<script>
-    flatpickr(".date-picker", {
-        dateFormat: "d-m-Y",
-        allowInput: true,
-        maxDate: "today"
-    });
-</script>
-
-
-
 
 </body>
 </html>
