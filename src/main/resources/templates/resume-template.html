@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            font-size: 12px;
+        }
+        h1 { font-size: 18px; }
+        h2 { font-size: 14px; border-bottom: 1px solid black; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${name}"></h1>
+<p>
+    <span th:text="${phone}"></span> |
+    <span th:text="${email}"></span> |
+    <span th:text="${location}"></span>
+</p>
+
+<h2>SUMMARY</h2>
+<p th:text="${summary}"></p>
+
+<h2>SKILLS</h2>
+<p th:text="${skills}"></p>
+
+<h2>PROJECTS</h2>
+<p th:text="${projects}"></p>
+
+<h2>EDUCATION</h2>
+<p th:text="${education}"></p>
+
+</body>
+</html>

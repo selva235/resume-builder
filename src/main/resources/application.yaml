@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: resume-builder
+server:
+  port: 9090
+razorpay:
+  key: YOUR_KEY_ID
+  secret: YOUR_SECRET
