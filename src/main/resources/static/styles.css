@@ -91,7 +91,8 @@ button:hover {
 /* Shared Card Style */
 .project-card,
 .internship-card,
-.cert-card {
+.cert-card,
+.work-card {
     background: rgba(255,255,255,0.05);
     padding: 20px;
     border-radius: 14px;
@@ -101,7 +102,8 @@ button:hover {
 
 .project-card:hover,
 .internship-card:hover,
-.cert-card:hover {
+.cert-card:hover,
+.work-card:hover {
     background: rgba(255,255,255,0.08);
 }
 
@@ -167,4 +169,29 @@ button:hover {
 
 .delete-btn:hover {
     background: #1559c0;
+}
+
+.date-row {
+    display: flex;
+    gap: 10px;
+}
+
+.experience-section {
+    display: none;
+}
+
+/* Align checkbox properly */
+.current-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Fix checkbox size */
+.current-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
 }

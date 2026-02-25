@@ -3,6 +3,8 @@
 <head>
     <title>Resume Builder Pro</title>
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -23,7 +25,7 @@
 
             <div class="form-group">
                 <label>Experience Level</label>
-                <select id="experienceLevel">
+                <select id="experienceLevel" onchange="handleExperienceChange()">
                     <option value="fresher">Fresher</option>
                     <option value="mid">1-5 Years</option>
                     <option value="lead">Lead</option>
@@ -55,12 +57,11 @@
             <label>Phone</label>
             <input type="text" id="phone" placeholder="9876543210" oninput="updatePreview()">
 
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Chennai, Tamil Nadu" oninput="updatePreview()">
+
             <!-- ================= FRESHER ================= -->
             <div id="fresherSection" class="experience-section">
-
-                <h3>Location</h3>
-                <input type="text" id="fresherLocation" placeholder="Chennai, Tamil Nadu" oninput="updatePreview()">
-
                 <h3>Career Objective</h3>
                 <textarea id="fresherObjective" oninput="updatePreview()"></textarea>
 
@@ -99,57 +100,177 @@
 
             </div>
 
-            <!-- ================= MID ================= -->
-            <div id="midSection" class="experience-section" style="display:none">
+            <!-- ================= MID LEVEL (1-5 YEARS) ================= -->
+
+            <div id="midSection" class="experience-section">
+                <h3>Total Years of Experience</h3>
+                <input type="text" id="totalExperience" readonly placeholder="Auto Calculated">
 
                 <h3>Professional Summary</h3>
-                <textarea id="midSummary" oninput="updatePreview()"></textarea>
+                <textarea id="midSummary"
+                          placeholder="Write a short professional summary..."
+                          oninput="updatePreview()"></textarea>
 
-                <h3>Technical Skills</h3>
-                <input type="text" id="midSkills" oninput="updatePreview()">
+                <!-- ================= Work Experience ================= -->
+                <div class="section-header">
+                    <h3>Work Experience</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addWorkExperience('mid')">+ Add Work</button>
+                </div>
+                <div id="workContainer"></div>
 
-                <h3>Work Experience</h3>
-                <textarea id="midExperience" oninput="updatePreview()"></textarea>
+                <!-- ================= Projects ================= -->
+                <div class="section-header">
+                    <h3>Projects</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addMidProject()">+ Add Project</button>
+                </div>
 
-                <h3>Key Projects</h3>
-                <textarea id="midProjects" oninput="updatePreview()"></textarea>
+                <div id="midProjectContainer"></div>
+
+                <!-- ================= Certifications ================= -->
+                <div class="section-header">
+                    <h3>Certifications</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addMidCertification()">+ Add Certification</button>
+                </div>
+
+                <div id="midCertContainer"></div>
 
             </div>
 
-            <!-- ================= LEAD ================= -->
-            <div id="leadSection" class="experience-section" style="display:none">
+            <!-- ================= LEAD LEVEL ================= -->
+            <div id="leadSection" class="experience-section">
+
+                <h3>Total Years of Experience</h3>
+                <input type="text"
+                       id="leadTotalExperience"
+                       readonly
+                       placeholder="Calculated automatically">
 
                 <h3>Professional Summary</h3>
                 <textarea id="leadSummary" oninput="updatePreview()"></textarea>
 
                 <h3>Core Technologies</h3>
-                <input type="text" id="leadTech" oninput="updatePreview()">
+                <input type="text" id="leadCoreTech" placeholder="Java, Microservices, AWS"
+                       oninput="updatePreview()">
+
+                <!-- ================= Work Experience ================= -->
+                <div class="section-header">
+                    <h3>Work Experience</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addWorkExperience('lead')">+ Add Work</button>
+                </div>
+
+                <div id="leadWorkContainer"></div>
+
+                <!-- ================= Projects ================= -->
+                <div class="section-header">
+                    <h3>Projects</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addMidProject('lead')">+ Add Project</button>
+                </div>
+
+                <div id="leadProjectContainer"></div>
 
                 <h3>Team Size Managed</h3>
-                <input type="text" id="leadTeam" oninput="updatePreview()">
+                <input type="number"
+                       id="leadTeamSize"
+                       placeholder="e.g. 8"
+                       oninput="updatePreview()">
 
                 <h3>Architecture Experience</h3>
-                <textarea id="leadArchitecture" oninput="updatePreview()"></textarea>
+                <textarea id="leadArchitecture"
+                          placeholder="Describe system design, microservices, cloud architecture..."
+                          oninput="updatePreview()"></textarea>
 
-                <h3>Leadership Achievements</h3>
-                <textarea id="leadAchievements" oninput="updatePreview()"></textarea>
+                <h3>Client Interaction</h3>
+                <textarea id="leadClientInteraction"
+                          placeholder="Onsite coordination, requirement gathering, stakeholder communication..."
+                          oninput="updatePreview()"></textarea>
+
+                <!-- ================= Certifications ================= -->
+                <div class="section-header">
+                    <h3>Certifications</h3>
+                    <button type="button" class="btn-primary"
+                            onclick="addMidCertification('lead')">+ Add Certification</button>
+                </div>
+
+                <div id="leadCertContainer"></div>
 
             </div>
 
-            <!-- ================= MANAGER ================= -->
-            <div id="managerSection" class="experience-section" style="display:none">
+            <!-- ================= MANAGER LEVEL ================= -->
+            <div id="managerSection" class="experience-section">
 
                 <h3>Executive Summary</h3>
-                <textarea id="managerSummary" oninput="updatePreview()"></textarea>
+                <textarea id="managerSummary"
+                          placeholder="Delivery leadership, stakeholder management, KPI improvements..."
+                          oninput="updatePreview()"></textarea>
 
-                <h3>Team Management</h3>
-                <textarea id="managerTeam" oninput="updatePreview()"></textarea>
+                <h3>Total Years of Experience</h3>
+                <input type="text"
+                       id="managerTotalExperience"
+                       readonly
+                       placeholder="Auto Calculated">
+
+                <!-- ================= Work Experience ================= -->
+                <div class="section-header">
+                    <h3>Work Experience</h3>
+                    <button type="button"
+                            class="btn-primary"
+                            onclick="addWorkExperience('manager')">
+                        + Add Work
+                    </button>
+                </div>
+
+                <div id="managerWorkContainer"></div>
+
+                <!-- ================= Projects ================= -->
+                <div class="section-header">
+                    <h3>Projects</h3>
+                    <button type="button"
+                            class="btn-primary"
+                            onclick="addMidProject('manager')">
+                        + Add Project
+                    </button>
+                </div>
+
+                <div id="managerProjectContainer"></div>
 
                 <h3>Budget Ownership</h3>
-                <input type="text" id="managerBudget" oninput="updatePreview()">
+                <input type="text"
+                       id="managerBudget"
+                       placeholder="e.g. Managed $2M annual delivery budget"
+                       oninput="updatePreview()">
 
-                <h3>KPI & Business Impact</h3>
-                <textarea id="managerKPI" oninput="updatePreview()"></textarea>
+                <h3>KPI Improvements</h3>
+                <textarea id="managerKPI"
+                          placeholder="• Increased release frequency by 40%
+• Reduced production incidents by 30%"
+                          oninput="updatePreview()"></textarea>
+
+                <h3>Delivery Metrics</h3>
+                <textarea id="managerDelivery"
+                          placeholder="Delivered 15+ enterprise projects on time with 98% SLA adherence..."
+                          oninput="updatePreview()"></textarea>
+
+                <h3>Revenue Impact</h3>
+                <textarea id="managerRevenue"
+                          placeholder="Contributed to $5M revenue growth through optimization initiatives..."
+                          oninput="updatePreview()"></textarea>
+
+                <!-- ================= Certifications ================= -->
+                <div class="section-header">
+                    <h3>Certifications</h3>
+                    <button type="button"
+                            class="btn-primary"
+                            onclick="addMidCertification('manager')">
+                        + Add Certification
+                    </button>
+                </div>
+
+                <div id="managerCertContainer"></div>
 
             </div>
             <br>
@@ -187,92 +308,215 @@
 
     function updatePreview() {
 
-        document.getElementById("previewName").innerText =
-            document.getElementById("fullName").value || "Your Name";
-
-        document.getElementById("previewContact").innerText =
-            (document.getElementById("email").value || "email@example.com")
-            + " | " +
-            (document.getElementById("phone").value || "9876543210");
-
         const level = document.getElementById("experienceLevel").value;
+        const preview = document.getElementById("previewContent");
+        const fullName = document.getElementById("fullName")?.value || "";
+        const email = document.getElementById("email")?.value || "";
+        const phone = document.getElementById("phone")?.value || "";
+        const location = document.getElementById("location")?.value || "";
+
         let content = "";
 
-        if(level === "fresher") {
+        /* Header Section */
+        if (fullName) {
+            content += `<h1>${fullName}</h1>`;
+        }
 
-            content += `<h2>Location</h2><p>${fresherLocation.value}</p>`;
-            content += `<h2>Career Objective</h2><p>${fresherObjective.value}</p>`;
-            content += `<h2>Technical Skills</h2><p>${fresherSkills.value}</p>`;
+        if (email || phone) {
+            content += `<p>${email} ${phone ? " | " + phone : ""}</p>`;
+        }
 
-            /* Academic Projects */
+        if (location) {
+            content += `<p>${location}</p>`;
+        }
+
+        /* ================= FRESHER ================= */
+        if (level === "fresher") {
+
+            const objective = document.getElementById("fresherObjective")?.value || "";
+            const skills = document.getElementById("fresherSkills")?.value || "";
+
+            content += `<h2>Career Objective</h2><p>${objective}</p>`;
+            content += `<h2>Technical Skills</h2><p>${skills}</p>`;
+
+            /* Projects */
             content += `<h2>Academic Projects</h2>`;
-            document.querySelectorAll("#fresherProjectContainer .card").forEach(card => {
-                let title = card.querySelector(".project-title").value;
-                let tech = card.querySelector(".project-tech").value;
-                let desc = card.querySelector(".project-desc").value;
+            document.querySelectorAll("#fresherProjectContainer .project-card")
+                .forEach(card => {
+                    const title = card.querySelector(".project-title")?.value || "";
+                    const tech = card.querySelector(".project-tech")?.value || "";
+                    const desc = card.querySelector(".project-desc")?.value || "";
 
-                if(title) {
-                    content += `<div class="preview-block">
-                <strong>${title}</strong>
-                <p><em>${tech}</em></p>
-                <p>${desc}</p>
-            </div>`;
-                }
-            });
+                    if (title) {
+                        content += `
+                        <div class="preview-block">
+                            <strong>${title}</strong>
+                            <p><em>${tech}</em></p>
+                            <p>${desc}</p>
+                        </div>
+                    `;
+                    }
+                });
 
             /* Internships */
             content += `<h2>Internships</h2>`;
-            document.querySelectorAll("#internshipContainer .card").forEach(card => {
-                let company = card.querySelector(".intern-company").value;
-                let duration = card.querySelector(".intern-duration").value;
-                let tech = card.querySelector(".intern-tech").value;
-                let resp = card.querySelector(".intern-resp").value;
+            document.querySelectorAll("#internshipContainer .internship-card")
+                .forEach(card => {
+                    const company = card.querySelector(".intern-company")?.value || "";
+                    const duration = card.querySelector(".intern-duration")?.value || "";
+                    const tech = card.querySelector(".intern-tech")?.value || "";
+                    const resp = card.querySelector(".intern-resp")?.value || "";
 
-                if(company) {
-                    content += `<div class="preview-block">
-                <strong>${company}</strong>
-                <p>${duration}</p>
-                <p><em>${tech}</em></p>
-                <p>${resp}</p>
-            </div>`;
-                }
-            });
+                    if (company) {
+                        content += `
+                        <div class="preview-block">
+                            <strong>${company}</strong>
+                            <p>${duration}</p>
+                            <p><em>${tech}</em></p>
+                            <p>${resp}</p>
+                        </div>
+                    `;
+                    }
+                });
 
             /* Certifications */
             content += `<h2>Certifications</h2>`;
-            document.querySelectorAll("#certificationContainer .card").forEach(card => {
-                let name = card.querySelector(".cert-name").value;
-                let org = card.querySelector(".cert-org").value;
-                let year = card.querySelector(".cert-year").value;
+            document.querySelectorAll("#certificationContainer .cert-card")
+                .forEach(card => {
+                    const name = card.querySelector(".cert-name")?.value || "";
+                    const org = card.querySelector(".cert-org")?.value || "";
+                    const year = card.querySelector(".cert-year")?.value || "";
 
-                if(name) {
-                    content += `<p><strong>${name}</strong> - ${org} (${year})</p>`;
-                }
-            });
+                    if (name) {
+                        content += `<p><strong>${name}</strong> - ${org} (${year})</p>`;
+                    }
+                });
         }
 
-        if(level === "mid") {
-            content += `<h2>Summary</h2><p>${midSummary.value}</p>`;
-            content += `<h2>Skills</h2><p>${midSkills.value}</p>`;
-            content += `<h2>Experience</h2><p>${midExperience.value}</p>`;
-            content += `<h2>Projects</h2><p>${midProjects.value}</p>`;
+        /* ================= MID / LEAD / MANAGER ================= */
+        if (level === "mid" || level === "lead" || level === "manager") {
+
+            const totalExp =
+                document.getElementById(
+                    level === "manager"
+                        ? "managerTotalExperience"
+                        : "totalExperience"
+                )?.value || "";
+
+            content += `<h2>Total Experience</h2><p>${totalExp}</p>`;
+
+            if (level === "lead") {
+                content += `<h2>Team Size Managed</h2>
+                        <p>${document.getElementById("leadTeamSize")?.value || ""}</p>`;
+
+                content += `<h2>Architecture Experience</h2>
+                        <p>${document.getElementById("leadArchitecture")?.value || ""}</p>`;
+
+                content += `<h2>Client Interaction</h2>
+                        <p>${document.getElementById("leadClientInteraction")?.value || ""}</p>`;
+            }
+
+            if (level === "manager") {
+
+                content += `<h2>Executive Summary</h2>
+                        <p>${document.getElementById("managerSummary")?.value || ""}</p>`;
+
+                content += `<h2>Budget Ownership</h2>
+                        <p>${document.getElementById("managerBudget")?.value || ""}</p>`;
+
+                content += `<h2>KPI Improvements</h2>
+                        <p>${document.getElementById("managerKPI")?.value || ""}</p>`;
+
+                content += `<h2>Delivery Metrics</h2>
+                        <p>${document.getElementById("managerDelivery")?.value || ""}</p>`;
+
+                content += `<h2>Revenue Impact</h2>
+                        <p>${document.getElementById("managerRevenue")?.value || ""}</p>`;
+            }
+
+            /* Work Experience */
+            const workContainerId =
+                level === "lead"
+                    ? "#leadWorkContainer"
+                    : level === "manager"
+                        ? "#managerWorkContainer"
+                        : "#workContainer";
+
+            content += `<h2>Work Experience</h2>`;
+
+            document.querySelectorAll(workContainerId + " .work-card")
+                .forEach(card => {
+
+                    const company = card.querySelector(".work-company")?.value || "";
+                    const loc = card.querySelector(".work-location")?.value || "";
+                    const start = card.querySelector(".work-start")?.value || "";
+                    const end = card.querySelector(".work-end")?.value || "";
+                    const resp = card.querySelector(".work-resp")?.value || "";
+
+                    if (company) {
+                        content += `
+                        <div class="preview-block">
+                            <strong>${company}</strong>
+                            <p>${loc}</p>
+                            <p>${start} - ${end}</p>
+                            <p>${resp}</p>
+                        </div>
+                    `;
+                    }
+                });
+
+            /* Projects */
+            const projectContainerId =
+                level === "lead"
+                    ? "#leadProjectContainer"
+                    : level === "manager"
+                        ? "#managerProjectContainer"
+                        : "#midProjectContainer";
+
+            content += `<h2>Projects</h2>`;
+
+            document.querySelectorAll(projectContainerId + " .project-card")
+                .forEach(card => {
+
+                    const title = card.querySelector(".project-title")?.value || "";
+                    const tech = card.querySelector(".project-tech")?.value || "";
+                    const desc = card.querySelector(".project-desc")?.value || "";
+
+                    if (title) {
+                        content += `
+                        <div class="preview-block">
+                            <strong>${title}</strong>
+                            <p><em>${tech}</em></p>
+                            <p>${desc}</p>
+                        </div>
+                    `;
+                    }
+                });
+
+            /* Certifications */
+            const certContainerId =
+                level === "lead"
+                    ? "#leadCertContainer"
+                    : level === "manager"
+                        ? "#managerCertContainer"
+                        : "#midCertContainer";
+
+            content += `<h2>Certifications</h2>`;
+
+            document.querySelectorAll(certContainerId + " .cert-card")
+                .forEach(card => {
+
+                    const name = card.querySelector(".cert-name")?.value || "";
+                    const org = card.querySelector(".cert-org")?.value || "";
+                    const year = card.querySelector(".cert-year")?.value || "";
+
+                    if (name) {
+                        content += `<p><strong>${name}</strong> - ${org} (${year})</p>`;
+                    }
+                });
         }
 
-        if(level === "lead") {
-            content += `<h2>Summary</h2><p>${leadSummary.value}</p>`;
-            content += `<h2>Core Technologies</h2><p>${leadTech.value}</p>`;
-            content += `<h2>Team Managed</h2><p>${leadTeam.value}</p>`;
-            content += `<h2>Architecture</h2><p>${leadArchitecture.value}</p>`;
-        }
-
-        if(level === "manager") {
-            content += `<h2>Executive Summary</h2><p>${managerSummary.value}</p>`;
-            content += `<h2>Team Management</h2><p>${managerTeam.value}</p>`;
-            content += `<h2>Budget</h2><p>${managerBudget.value}</p>`;
-            content += `<h2>KPI Impact</h2><p>${managerKPI.value}</p>`;
-        }
-
-        document.getElementById("previewDynamicContent").innerHTML = content;
+        preview.innerHTML = content;
     }
 
     function downloadResume() {
@@ -402,7 +646,280 @@
         updatePreview();
     }
 
-</script>
+    function addWorkExperience(type = "mid") {
 
+        const containerId =
+            type === "lead" ? "leadWorkContainer" :
+                type === "manager" ? "managerWorkContainer" :
+                    "workContainer";
+
+        const container = document.getElementById(containerId);
+
+        const div = document.createElement("div");
+        div.className = "work-card";
+
+        div.innerHTML = `
+        <button type="button" class="delete-btn"
+            onclick="this.parentElement.remove(); calculateTotalExperience('${type}'); updatePreview();">
+            ✕
+        </button>
+
+        <input type="text"
+            placeholder="Company Name"
+            class="work-company"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Location"
+            class="work-location"
+            oninput="updatePreview()">
+
+        <div class="date-row">
+            <input type="month"
+                class="work-start"
+                onchange="calculateTotalExperience('${type}')">
+
+            <input type="month"
+                class="work-end"
+                onchange="calculateTotalExperience('${type}')">
+        </div>
+
+        <!-- ADD THIS BLOCK HERE -->
+        <div class="current-row">
+            <label>
+                <input type="checkbox"
+                    class="work-current"
+                    onchange="toggleCurrent(this)">
+                Currently Working
+            </label>
+        </div>
+
+        <textarea
+            placeholder="Responsibilities"
+            class="work-resp"
+            oninput="updatePreview()"></textarea>
+    `;
+
+        container.appendChild(div);
+        flatpickr(div.querySelector(".work-start"), {
+            plugins: [
+                new monthSelectPlugin({
+                    shorthand: true,
+                    dateFormat: "Y-m",
+                    altFormat: "F Y"
+                })
+            ]
+        });
+
+        flatpickr(div.querySelector(".work-end"), {
+            plugins: [
+                new monthSelectPlugin({
+                    shorthand: true,
+                    dateFormat: "Y-m",
+                    altFormat: "F Y"
+                })
+            ]
+        });
+    }
+
+    function calculateTotalExperience(type = "mid") {
+
+        const containerId =
+            type === "lead" ? "leadWorkContainer" :
+                type === "manager" ? "managerWorkContainer" :
+                    "workContainer";
+
+        const cards = document
+            .getElementById(containerId)
+            .querySelectorAll(".work-card");
+
+        let ranges = [];
+
+        cards.forEach(card => {
+
+            const start = card.querySelector(".work-start").value;
+            const end = card.querySelector(".work-end").value;
+
+            if (start && end) {
+                const startDate = new Date(start);
+                const endDate = new Date(end);
+
+                if (endDate > startDate) {
+                    ranges.push([startDate, endDate]);
+                }
+            }
+        });
+
+        if (ranges.length === 0) {
+            document.getElementById("totalExperience").value = "";
+            return;
+        }
+
+        // Sort by start date
+        ranges.sort((a, b) => a[0] - b[0]);
+
+        let merged = [ranges[0]];
+
+        for (let i = 1; i < ranges.length; i++) {
+            let last = merged[merged.length - 1];
+            let current = ranges[i];
+
+            if (current[0] <= last[1]) {
+                // Overlapping → extend end date
+                last[1] = new Date(Math.max(last[1], current[1]));
+            } else {
+                merged.push(current);
+            }
+        }
+
+        let totalMonths = 0;
+
+        merged.forEach(range => {
+            const months =
+                (range[1].getFullYear() - range[0].getFullYear()) * 12 +
+                (range[1].getMonth() - range[0].getMonth());
+
+            totalMonths += months;
+        });
+
+        const years = (totalMonths / 12).toFixed(1);
+
+        const outputId =
+            type === "lead" ? "totalExperience" :
+                type === "manager" ? "managerTotalExperience" :
+                    "totalExperience";
+
+        document.getElementById(outputId).value = years + " Years";
+    }
+
+    function addMidProject(type = "mid") {
+
+        const containerId =
+            type === "lead" ? "leadProjectContainer" :
+                type === "manager" ? "managerProjectContainer" :
+                    "midProjectContainer";
+
+        const container = document.getElementById(containerId);
+
+        const div = document.createElement("div");
+        div.className = "project-card";
+
+        div.innerHTML = `
+        <button type="button" class="delete-btn"
+            onclick="this.parentElement.remove(); updatePreview();">
+            ✕
+        </button>
+
+        <input type="text"
+            placeholder="Project Title"
+            class="project-title"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Tech Stack"
+            class="project-tech"
+            oninput="updatePreview()">
+
+        <textarea
+            placeholder="Project Description"
+            class="project-desc"
+            oninput="updatePreview()"></textarea>
+    `;
+
+        container.appendChild(div);
+    }
+
+    function addMidCertification(type = "mid") {
+
+        const containerId =
+            type === "lead" ? "leadCertContainer" :
+                type === "manager" ? "managerCertContainer" :
+                    "midCertContainer";
+
+        const container = document.getElementById(containerId);
+
+        const div = document.createElement("div");
+        div.className = "cert-card";
+
+        div.innerHTML = `
+        <button type="button" class="delete-btn"
+            onclick="this.parentElement.remove(); updatePreview();">
+            ✕
+        </button>
+
+        <input type="text"
+            placeholder="Certificate Name"
+            class="cert-name"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Issuing Organization"
+            class="cert-org"
+            oninput="updatePreview()">
+
+        <input type="text"
+            placeholder="Year"
+            class="cert-year"
+            oninput="updatePreview()">
+    `;
+
+        container.appendChild(div);
+    }
+
+    function handleExperienceChange() {
+
+        const level = document.getElementById("experienceLevel").value;
+
+        // Hide all sections
+        document.getElementById("fresherSection").style.display = "none";
+        document.getElementById("midSection").style.display = "none";
+        document.getElementById("leadSection").style.display = "none";
+        document.getElementById("managerSection").style.display = "none";
+
+        // Show selected section
+        if (level === "fresher") {
+            document.getElementById("fresherSection").style.display = "block";
+        }
+
+        if (level === "mid") {
+            document.getElementById("midSection").style.display = "block";
+        }
+
+        if (level === "lead") {
+            document.getElementById("leadSection").style.display = "block";
+        }
+
+        if (level === "manager") {
+            document.getElementById("managerSection").style.display = "block";
+        }
+    }
+
+    window.onload = function () {
+        handleExperienceChange();
+    };
+
+    function toggleCurrent(checkbox) {
+
+        const card = checkbox.closest(".work-card");
+        const endInput = card.querySelector(".work-end");
+
+        if (checkbox.checked) {
+            const today = new Date();
+            const currentMonth =
+                today.getFullYear() + "-" +
+                String(today.getMonth() + 1).padStart(2, "0");
+
+            endInput.value = currentMonth;
+            endInput.disabled = true;
+        } else {
+            endInput.disabled = false;
+        }
+
+        calculateTotalExperience();
+    }
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js"></script>
 </body>
 </html>
